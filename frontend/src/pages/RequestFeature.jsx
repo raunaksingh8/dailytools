@@ -1,7 +1,9 @@
+
 import React, { useState } from 'react';
+import { API_URL } from '../config/api';
 import '../styles/request-feature.css';
 
-const MAX_MESSAGE_LENGTH = 300;
+const MAX_MESSAGE_LENGTH = 500;
 
 const RequestFeature = () => {
     const [formData, setFormData] = useState({
@@ -11,10 +13,22 @@ const RequestFeature = () => {
         message: '',
     });
 
-    const [submitted, setSubmitted] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [notice, setNotice] = useState({
+        type: '',
+        message: '',
+    });
 
     const handleChange = (e) => {
         const { name, value } = e.target;
+
+        if (name === 'name' && !/^[a-zA-Z\s]*$/.test(value)) {
+            return;
+        }
+
+        if (name === 'phone' && !/^\d{0,10}$/.test(value)) {
+            return;
+        }
 
         if (name === 'message' && value.length > MAX_MESSAGE_LENGTH) {
             return;
@@ -25,22 +39,111 @@ const RequestFeature = () => {
             [name]: value,
         }));
 
-        if (submitted) {
-            setSubmitted(false);
-        }
+        // Clear an old validation or API message when the user edits the form.
+        setNotice({ type: '', message: '' });
     };
 
-    const handleSubmit = (e) => {
+    const showError = (message) => {
+        setNotice({ type: 'error', message });
+    };
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        // Backend/API will be connected later.
-        setSubmitted(true);
+        if (loading) return;
+
+        const { name, email, phone, message } = formData;
+        const trimmedName = name.trim();
+        const trimmedEmail = email.trim();
+        const trimmedPhone = phone.trim();
+        const trimmedMessage = message.trim();
+
+        if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+            showError('Name, email, and feature request are required.');
+            return;
+        }
+
+        if (trimmedName.length > 50) {
+            showError('Name must not exceed 50 characters.');
+            return;
+        }
+
+        if (!/^[a-zA-Z\s]+$/.test(trimmedName)) {
+            showError('Name must contain only letters and spaces.');
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+            showError('Please enter a valid email address without spaces.');
+            return;
+        }
+
+        if (trimmedPhone && !/^\d{10}$/.test(trimmedPhone)) {
+            showError('Phone number must contain exactly 10 digits without spaces.');
+            return;
+        }
+
+        if (trimmedMessage.length > MAX_MESSAGE_LENGTH) {
+            showError('Description must not exceed 500 characters.');
+            return;
+        }
+
+        setLoading(true);
+        setNotice({ type: '', message: '' });
+
+        try {
+            const response = await fetch(
+                `${API_URL.replace(/\/+$/, '')}/api/request-feature`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        user_name: trimmedName,
+                        user_email: trimmedEmail,
+                        user_phone: trimmedPhone || '',
+                        user_request_feature: trimmedMessage,
+                    }),
+                }
+            );
+
+            const result = await response.json().catch(() => null);
+
+            if (!response.ok || !result?.success) {
+                throw new Error(
+                    result?.message ||
+                    'Unable to submit your request. Please try again.'
+                );
+            }
+
+            setNotice({
+                type: 'success',
+                message: result.message || 'Your request was submitted successfully!',
+            });
+
+            setFormData({
+                name: '',
+                email: '',
+                phone: '',
+                message: '',
+            });
+        } catch (error) {
+            console.error('Feature request submission error:', error.message);
+
+            showError(
+                error.message === 'Failed to fetch'
+                    ? 'Unable to connect to the server. Please try again later.'
+                    : error.message || 'Something went wrong. Please try again.'
+            );
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
         <div className="request-feature-page">
             <div className="request-feature-container">
-
                 <div className="request-feature-header">
                     <div className="request-feature-icon" aria-hidden="true">
                         <svg
@@ -67,7 +170,31 @@ const RequestFeature = () => {
                 </div>
 
                 <div className="request-feature-card">
-                    <form onSubmit={handleSubmit}>
+                    <form onSubmit={handleSubmit} noValidate>
+                        {notice.message && (
+                            <div
+                                className={`request-alert request-alert-${notice.type}`}
+                                role={notice.type === 'error' ? 'alert' : 'status'}
+                                aria-live="polite"
+                            >
+                                <span className="request-alert-icon" aria-hidden="true">
+                                    {notice.type === 'error' ? '!' : '✓'}
+                                </span>
+
+                                <span className="request-alert-message">
+                                    {notice.message}
+                                </span>
+
+                                <button
+                                    type="button"
+                                    className="request-alert-close"
+                                    onClick={() => setNotice({ type: '', message: '' })}
+                                    aria-label="Dismiss notification"
+                                >
+                                    ×
+                                </button>
+                            </div>
+                        )}
 
                         <div className="request-form-row">
                             <div className="request-form-group">
@@ -82,7 +209,7 @@ const RequestFeature = () => {
                                     value={formData.name}
                                     onChange={handleChange}
                                     placeholder="Enter your name"
-                                    maxLength={100}
+                                    maxLength={50}
                                     required
                                 />
                             </div>
@@ -113,11 +240,12 @@ const RequestFeature = () => {
                             <input
                                 id="feature-phone"
                                 type="tel"
+                                inputMode="numeric"
                                 name="phone"
                                 value={formData.phone}
                                 onChange={handleChange}
-                                placeholder="Enter your phone number"
-                                maxLength={20}
+                                placeholder="Enter your 10-digit phone number"
+                                maxLength={10}
                             />
                         </div>
 
@@ -144,54 +272,36 @@ const RequestFeature = () => {
                             />
                         </div>
 
-                        {submitted && (
-                            <div className="request-form-notice">
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    width="18"
-                                    height="18"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M20 6 9 17l-5-5" />
-                                </svg>
-
-                                <span>
-                                    Your request is ready to be submitted. Backend submission
-                                    will be connected soon.
-                                </span>
-                            </div>
-                        )}
-
                         <div className="request-form-footer">
                             <p>
                                 Your feedback helps us decide what to build next.
                             </p>
 
-                            <button type="submit" className="request-submit-button">
-                                <span>Send Request</span>
+                            <button
+                                type="submit"
+                                className="request-submit-button"
+                                disabled={loading}
+                            >
+                                <span>{loading ? 'Submitting...' : 'Send Request'}</span>
 
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    width="17"
-                                    height="17"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <path d="m22 2-7 20-4-9-9-4Z" />
-                                    <path d="M22 2 11 13" />
-                                </svg>
+                                {!loading && (
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        width="17"
+                                        height="17"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="m22 2-7 20-4-9-9-4Z" />
+                                        <path d="M22 2 11 13" />
+                                    </svg>
+                                )}
                             </button>
                         </div>
-
                     </form>
                 </div>
 
@@ -199,7 +309,6 @@ const RequestFeature = () => {
                     Please don't include passwords, payment information, or other
                     sensitive information in your request.
                 </p>
-
             </div>
         </div>
     );
