@@ -100,10 +100,10 @@ const RequestFeature = () => {
                         'Content-Type': 'application/json',
                     },
                     body: JSON.stringify({
-                        user_name: trimmedName,
-                        user_email: trimmedEmail,
-                        user_phone: trimmedPhone || '',
-                        user_request_feature: trimmedMessage,
+                        name: trimmedName,
+                        email: trimmedEmail,
+                        phone: trimmedPhone || '',
+                        request_description: trimmedMessage,
                     }),
                 }
             );
