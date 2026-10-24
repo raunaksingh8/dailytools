@@ -51,6 +51,9 @@ export const tools = [
   { slug: "json-to-csv", name: "JSON → CSV", category: "Files", subcategory: "CSV & Excel", description: "Convert JSON to CSV", icon: "FileSpreadsheet", route: "/files/json-to-csv", tags: ["json", "csv"] },
   { slug: "csv-viewer", name: "CSV Viewer", category: "Files", subcategory: "CSV & Excel", description: "View CSV data", icon: "Table", route: "/files/csv-viewer", tags: ["csv", "view"] },
 
+  // Generator Tools
+  { slug: "qr-generator", name: "QR Code Generator", category: "Files", subcategory: "Generator Tools", description: "Generate customized QR codes with colors and logo", icon: "QrCode", route: "/files/qr-generator", tags: ["qr", "qrcode", "generator", "url", "link", "barcode", "image"] },
+
   // TEXT TOOLS
   { slug: "word-counter", name: "Word Counter", category: "Text", subcategory: "Counting", description: "Count words and characters", icon: "FileText", route: "/text/word-counter", tags: ["word", "count"] },
   { slug: "character-counter", name: "Character Counter", category: "Text", subcategory: "Counting", description: "Count characters", icon: "Type", route: "/text/character-counter", tags: ["character", "count"] },

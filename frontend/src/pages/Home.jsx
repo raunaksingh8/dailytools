@@ -54,6 +54,7 @@ const Home = () => {
         t.name.toLowerCase().includes(q.toLowerCase()) ||
         t.description.toLowerCase().includes(q.toLowerCase()) ||
         t.category.toLowerCase().includes(q.toLowerCase()) ||
+        (t.subcategory && t.subcategory.toLowerCase().includes(q.toLowerCase())) ||
         t.tags.some((tag) =>
           tag.toLowerCase().includes(q.toLowerCase())
         )

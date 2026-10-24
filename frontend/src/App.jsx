@@ -16,6 +16,7 @@ import ImageCompressor from './pages/tools/ImageCompressor';
 import WordCounter from './pages/tools/WordCounter';
 
 import BgRemoval from './pages/tools/BgRemoval';
+import QrGenerator from './pages/tools/QrGenerator';
 
 import {
   Base64Tool, UrlEncoderTool, HtmlEncoderTool,
@@ -94,6 +95,7 @@ const App = () => {
             <Route path="/files/png-to-jpg" element={<GenericImageConverter slug="png-to-jpg" targetFormat="image/jpeg" formatName="JPG" />} />
             <Route path="/files/webp-converter" element={<GenericImageConverter slug="webp-converter" targetFormat="image/webp" formatName="WebP" />} />
             <Route path="/files/pdf-to-jpg" element={<GenericImageConverter slug="pdf-to-jpg" targetFormat="image/jpeg" formatName="JPG" />} />
+            <Route path="/files/qr-generator" element={<QrGenerator />} />
 
             <Route path="/files/csv-to-json" element={<CsvToJsonTool />} />
             <Route path="/files/json-to-csv" element={<JsonToCsvTool />} />

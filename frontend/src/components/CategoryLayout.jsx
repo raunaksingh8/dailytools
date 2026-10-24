@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import * as Icons from 'lucide-react';
 import '../styles/category-layout.css';
 
@@ -16,12 +16,12 @@ const subcategoryIcon = (sub) => {
   if (sub.includes('Count'))      return Icons.Calculator;
   if (sub.includes('Format'))     return Icons.AlignLeft;
   if (sub.includes('Compare'))    return Icons.GitCompare;
+  if (sub.includes('QR'))         return Icons.QrCode;
   return Icons.Circle;
 };
 
 export const CategoryLayout = ({ category, title, description, toolsList }) => {
   const [search, setSearch] = useState('');
-  const location = useLocation();
 
   const categoryTools = toolsList.filter((t) => t.category === category);
   const subcategories = [...new Set(categoryTools.map((t) => t.subcategory))];
@@ -31,6 +31,7 @@ export const CategoryLayout = ({ category, title, description, toolsList }) => {
         (t) =>
           t.name.toLowerCase().includes(search.toLowerCase()) ||
           t.description.toLowerCase().includes(search.toLowerCase()) ||
+          (t.subcategory && t.subcategory.toLowerCase().includes(search.toLowerCase())) ||
           t.tags.some((tag) => tag.toLowerCase().includes(search.toLowerCase()))
       )
     : categoryTools;
@@ -151,7 +152,7 @@ export const CategoryLayout = ({ category, title, description, toolsList }) => {
                     <div className="subcategory-header">
                       <h2 className="subcategory-title">{sub}</h2>
                       <span className="text-accent subcategory-count">
-                        {toolsInSub.length} tools
+                        {toolsInSub.length} {toolsInSub.length === 1 ? 'tool' : 'tools'}
                       </span>
                     </div>
                     <div className="tool-grid-hz">
