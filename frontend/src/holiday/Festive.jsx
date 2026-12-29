@@ -576,7 +576,12 @@ export function SittingSanta() {
   return (
     <span ref={anchorRef} className="santa-anchor" aria-hidden="true"> {/* HOLIDAY */}
       <svg ref={svgRef} className="santa" viewBox="55 20 91 136" style={posStyle}> {/* HOLIDAY */}
-        <rect x="124" y="70" width="15" height="28" rx="6" fill="#8d5a2b" />
+        <path d="M135 46l5-18 15 4-5 18z" fill="#2e7d32" /> {/* HOLIDAY */}
+        <path d="M149 48l11-12 11 10-11 12z" fill="#dc2626" /> {/* HOLIDAY */}
+        <path d="M135 61C150 59 176 76 174 96C172 114 146 114 132 108C118 100 120 76 135 61Z" fill="#a86f35" /> {/* HOLIDAY */}
+        <path d="M135 62L124 45Q132 50 137 43Q143 51 150 43Q153 50 162 49L144 64Z" fill="#a86f35" /> {/* HOLIDAY */}
+        <path d="M141 68Q158 78 160 94M136 72Q140 82 137 90" fill="none" stroke="#7a4a1e" strokeWidth="2.5" strokeLinecap="round" /> {/* HOLIDAY */}
+        <path d="M131 60Q139 67 148 62M146 63q10 3 10 13M146 63q3 8 0 14" fill="none" stroke="#f2c14e" strokeWidth="3.5" strokeLinecap="round" /> {/* HOLIDAY */}
         <path d="M97 70Q99 55 114 55Q132 57 134 82Q136 104 118 106L100 105Z" fill="#d32f2f" />
         <path d="M99 93H134" stroke="#222" strokeWidth="6" />
         <path d="M118 101L82 103" stroke="#b71c1c" strokeWidth="12" strokeLinecap="round" />
@@ -585,6 +590,7 @@ export function SittingSanta() {
           <path d="M75 135v8" stroke="#fff" strokeWidth="14" />
           <path d="M77 148L63 149" stroke="#222" strokeWidth="11" strokeLinecap="round" />
         </g>
+        <path d="M137 62Q120 58 113 70Q108 82 114 94" fill="none" stroke="#7a4a1e" strokeWidth="4" strokeLinecap="round" /> {/* HOLIDAY */}
         <path d="M110 68Q108 88 90 90" fill="none" stroke="#e53935" strokeWidth="10" strokeLinecap="round" />
         <circle cx="87" cy="90" r="6" fill="#222" />
         <circle cx="108" cy="43" r="14" fill="#f5c6a5" />
