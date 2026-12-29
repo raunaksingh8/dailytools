@@ -4,6 +4,7 @@ import { Search, Sun, Moon, Menu, X, Zap } from 'lucide-react';
 import '../styles/global.css';
 import '../styles/navbar.css';
 import Notifications from './Notifications';
+import { NavSnow } from '../holiday/Festive'; // HOLIDAY
 
 const Navbar = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -69,6 +70,7 @@ const Navbar = () => {
       ref={menuRef}
       className="navbar-wrapper"
     >
+      <NavSnow /> {/* HOLIDAY */}
       <div className="container navbar-container">
 
         {/* Logo + Desktop Nav Links */}

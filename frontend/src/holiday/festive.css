@@ -1,0 +1,48 @@
+/* =========================================
+   Temporary Holiday Theme Styles
+========================================= */
+
+/* Keep open mobile menu above the snow/roller layer; leave .navbar-container
+   without a stacking context so .nav-snow (z-index: 10) renders in front of
+   logo/links/search while notification dropdowns (z-index: 99999) stay on top */
+.navbar-mobile-menu {
+  position: relative;
+  z-index: 20;
+}
+
+/* Navbar Snow Canvas - above navbar items, below open dropdowns/mobile menu */
+.nav-snow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.nav-snow-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Room for Santa's hat above the hero heading */
+.responsive-hero-text {
+  margin-top: 0.45em;
+}
+
+/* Sitting Santa */
+.santa-anchor { display: inline-block; position: relative; width: 0; height: 0; }
+.santa { position: absolute; left: -.28em; bottom: .156em; width: 1.01em; height: 1.51em;
+         max-width: none; overflow: visible; pointer-events: none; transform: scaleX(-1); } /* HOLIDAY */
+body:not(.dark) .santa { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.14)); }
+.santa-leg { transform-box: view-box; transform-origin: 82px 103px; animation: swing 1.6s ease-in-out infinite alternate; } /* HOLIDAY */
+@keyframes swing { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } } /* HOLIDAY */
+
+@media (prefers-reduced-motion: reduce) {
+  .santa-leg { animation: none; }
+  .nav-snow { display: none; }
+}

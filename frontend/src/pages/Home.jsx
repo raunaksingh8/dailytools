@@ -5,6 +5,7 @@ import { Code2, File, Search } from 'lucide-react';
 import { tools } from '../data/tools';
 import ToolCard from '../components/ToolCard';
 import '../styles/home.css';
+import { SittingSanta } from '../holiday/Festive'; // HOLIDAY
 
 const Home = () => {
   const [searchParams] = useSearchParams();
@@ -128,7 +129,7 @@ const Home = () => {
             </div>
 
             <h1 className="responsive-hero-text">
-              Simple tools for <br />
+              Simple tools for<SittingSanta /> {/* HOLIDAY */}<br />
 
               <span className="hero-everyday-line">
                 everyday{' '}
